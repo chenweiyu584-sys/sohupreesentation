@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>把搜狐讲给朋友听 🦊</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fox-orange: #FF6200;
+    --fox-amber: #FFB347;
+    --fox-gold: #F5C842;
+    --dark-bg: #080810;
+    --dark-card: #10101e;
+    --dark-card2: #16162a;
+    --text-primary: #F0EDE6;
+    --text-secondary: #A89F8C;
+    --accent-blue: #4A90D9;
+    --accent-teal: #22D0C4;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark-bg);
+    color: var(--text-primary);
+    font-family: 'Noto Sans SC', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 18px; height: 18px;
+    background: var(--fox-orange);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    mix-blend-mode: difference;
+    transition: transform 0.15s ease;
+  }
+  .cursor-trail {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--fox-amber);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.3s ease;
+  }
+
+  /* ===== HERO SECTION ===== */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 40%, rgba(255,98,0,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 70%, rgba(255,179,71,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 100%, rgba(74,144,217,0.1) 0%, transparent 50%);
+    z-index: 0;
+  }
+
+  /* Grid overlay */
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,98,0,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,98,0,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: 0;
+  }
+
+  /* Floating orbs */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    animation: float 8s ease-in-out infinite;
+    z-index: 0;
+  }
+  .orb1 { width: 300px; height: 300px; background: rgba(255,98,0,0.2); top: 10%; left: 5%; animation-delay: 0s; }
+  .orb2 { width: 200px; height: 200px; background: rgba(255,179,71,0.15); top: 60%; right: 10%; animation-delay: 2s; }
+  .orb3 { width: 150px; height: 150px; background: rgba(74,144,217,0.12); bottom: 20%; left: 30%; animation-delay: 4s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+  }
+
+  .hero-content { position: relative; z-index: 1; padding: 40px 20px; }
+
+  .hero-eyebrow {
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--fox-amber);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.3s forwards;
+  }
+
+  .hero-fox {
+    font-size: clamp(80px, 15vw, 160px);
+    line-height: 1;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: foxPop 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.5s forwards;
+    filter: drop-shadow(0 0 40px rgba(255,98,0,0.6));
+  }
+  @keyframes foxPop {
+    from { transform: scale(0.3) rotate(-20deg); opacity: 0; }
+    to { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  .hero-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(32px, 6vw, 72px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.9s forwards;
+  }
+  .hero-title .orange { color: var(--fox-orange); }
+  .hero-title .gold { color: var(--fox-gold); }
+
+  .hero-sub {
+    font-size: clamp(16px, 2vw, 20px);
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto 48px;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1.1s forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, var(--fox-orange), var(--fox-amber));
+    color: #000;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 16px 36px;
+    border-radius: 100px;
+    text-decoration: none;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1.3s forwards;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 0 0 rgba(255,98,0,0.5);
+  }
+  .hero-cta:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 20px 50px rgba(255,98,0,0.4);
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 2s forwards;
+    z-index: 1;
+  }
+  .scroll-indicator span { font-size: 12px; letter-spacing: 3px; color: var(--text-secondary); }
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(var(--fox-orange), transparent);
+    animation: scrollPulse 2s ease infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+
+  /* ===== SECTIONS COMMON ===== */
+  section {
+    padding: 100px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--fox-orange);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::before {
+    content: '';
+    width: 30px; height: 1px;
+    background: var(--fox-orange);
+  }
+
+  .section-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(28px, 4vw, 52px);
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 60px;
+  }
+
+  /* ===== SECTION 1: WHO IS SOHU ===== */
+  #intro {
+    padding-top: 120px;
+  }
+
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .intro-text p {
+    font-size: 18px;
+    line-height: 1.9;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+  }
+  .intro-text p strong { color: var(--text-primary); }
+  .intro-text p .hl { color: var(--fox-amber); font-weight: 700; }
+
+  .stat-box {
+    background: var(--dark-card);
+    border: 1px solid rgba(255,98,0,0.2);
+    border-radius: 20px;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .stat-box:hover {
+    border-color: rgba(255,98,0,0.6);
+    transform: translateY(-4px);
+  }
+  .stat-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--fox-orange), var(--fox-amber));
+  }
+
+  .big-stat {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 56px;
+    font-weight: 900;
+    color: var(--fox-orange);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-desc { color: var(--text-secondary); font-size: 14px; }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  /* ===== TIMELINE ===== */
+  #timeline { position: relative; }
+
+  .timeline-wrapper {
+    position: relative;
+    padding-left: 40px;
+  }
+  .timeline-wrapper::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(var(--fox-orange), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 50px;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .timeline-item.visible { opacity: 1; transform: translateX(0); }
+
+  .timeline-dot {
+    position: absolute;
+    left: -47px;
+    top: 4px;
+    width: 16px; height: 16px;
+    background: var(--fox-orange);
+    border-radius: 50%;
+    border: 3px solid var(--dark-bg);
+    box-shadow: 0 0 0 2px var(--fox-orange);
+  }
+
+  .timeline-year {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--fox-amber);
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+  .timeline-event {
+    font-size: 17px;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .timeline-desc { color: var(--text-secondary); font-size: 14px; line-height: 1.7; }
+
+  /* ===== PRODUCTS ===== */
+  #products { background: transparent; }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .product-card {
+    background: var(--dark-card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 20px;
+    padding: 32px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, var(--card-color, rgba(255,98,0,0.15)), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .product-card:hover {
+    border-color: var(--card-color, rgba(255,98,0,0.4));
+    transform: translateY(-8px) scale(1.02);
+  }
+  .product-card:hover::after { opacity: 1; }
+
+  .product-icon { font-size: 40px; margin-bottom: 16px; }
+  .product-name {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+  }
+  .product-tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: rgba(255,98,0,0.15);
+    color: var(--fox-amber);
+    margin-bottom: 12px;
+  }
+  .product-desc { color: var(--text-secondary); font-size: 14px; line-height: 1.7; }
+
+  /* ===== ZHANG CHAOYANG SECTION ===== */
+  #founder {
+    background: linear-gradient(135deg, rgba(255,98,0,0.08) 0%, rgba(255,179,71,0.05) 100%);
+    border-radius: 40px;
+    border: 1px solid rgba(255,98,0,0.15);
+    margin: 0 20px;
+    max-width: 1160px;
+  }
+
+  .founder-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .founder-avatar {
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--fox-orange), var(--fox-amber));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .founder-avatar::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--fox-orange), var(--fox-amber));
+    z-index: -1;
+    animation: rotateGlow 4s linear infinite;
+  }
+  @keyframes rotateGlow {
+    from { filter: hue-rotate(0deg); }
+    to { filter: hue-rotate(30deg); }
+  }
+
+  .founder-title {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--fox-amber);
+    margin-bottom: 12px;
+  }
+  .founder-name {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 42px;
+    font-weight: 900;
+    margin-bottom: 16px;
+  }
+  blockquote {
+    font-style: italic;
+    color: var(--text-secondary);
+    font-size: 18px;
+    line-height: 1.8;
+    border-left: 3px solid var(--fox-orange);
+    padding-left: 24px;
+    margin-bottom: 24px;
+  }
+  .founder-facts {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .founder-fact {
+    font-size: 13px;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .founder-fact span { color: var(--fox-amber); font-size: 16px; }
+
+  /* ===== REVENUE CHART ===== */
+  #business {
+    padding-top: 120px;
+  }
+
+  .revenue-visual {
+    background: var(--dark-card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 24px;
+    padding: 48px;
+    margin-bottom: 40px;
+  }
+
+  .chart-title {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 32px;
+    letter-spacing: 1px;
+  }
+
+  .bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    height: 200px;
+    margin-bottom: 16px;
+  }
+
+  .bar-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    height: 100%;
+    justify-content: flex-end;
+  }
+
+  .bar-val {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 13px;
+    color: var(--fox-amber);
+    font-weight: 700;
+  }
+
+  .bar {
+    width: 100%;
+    border-radius: 8px 8px 0 0;
+    background: linear-gradient(180deg, var(--fox-orange), rgba(255,98,0,0.4));
+    transition: height 1.5s cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+    min-height: 4px;
+  }
+  .bar.game {
+    background: linear-gradient(180deg, #4A90D9, rgba(74,144,217,0.4));
+  }
+  .bar.marketing {
+    background: linear-gradient(180deg, var(--fox-amber), rgba(255,179,71,0.4));
+  }
+
+  .bar-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    text-align: center;
+  }
+
+  .chart-legend {
+    display: flex;
+    gap: 24px;
+    margin-top: 16px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+  .ld-game { background: #4A90D9; }
+  .ld-marketing { background: var(--fox-amber); }
+
+  /* Donut chart */
+  .donut-container {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-top: 20px;
+  }
+
+  .donut-svg { flex-shrink: 0; }
+
+  .donut-labels { flex: 1; }
+  .donut-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .donut-color {
+    width: 12px; height: 12px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+  .donut-pct {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--text-primary);
+  }
+  .donut-name { font-size: 13px; color: var(--text-secondary); }
+
+  /* ===== WHY SOHU ===== */
+  #why {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 80px 40px;
+  }
+
+  .why-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 60px;
+    text-align: left;
+  }
+
+  .why-card {
+    background: var(--dark-card2);
+    border-radius: 20px;
+    padding: 32px;
+    border: 1px solid rgba(255,255,255,0.04);
+    transition: all 0.3s;
+    position: relative;
+  }
+  .why-card:hover {
+    border-color: rgba(255,179,71,0.3);
+    background: rgba(255,179,71,0.05);
+  }
+  .why-num {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: rgba(255,179,71,0.15);
+    margin-bottom: 12px;
+    line-height: 1;
+  }
+  .why-head {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--fox-amber);
+  }
+  .why-body { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+
+  /* ===== FRIEND TALK ===== */
+  #friend-talk {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 80px 40px;
+  }
+
+  .chat-bubble {
+    background: var(--dark-card);
+    border-radius: 0 20px 20px 20px;
+    padding: 24px 32px;
+    margin-bottom: 24px;
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    border: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s ease;
+  }
+  .chat-bubble.visible { opacity: 1; transform: translateY(0); }
+  .chat-bubble.me {
+    background: linear-gradient(135deg, rgba(255,98,0,0.15), rgba(255,179,71,0.1));
+    border-radius: 20px 0 20px 20px;
+    border-color: rgba(255,98,0,0.2);
+    color: var(--text-primary);
+    text-align: right;
+  }
+  .chat-name {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    color: var(--fox-amber);
+    text-transform: uppercase;
+  }
+  .chat-name.me-name { color: var(--fox-orange); text-align: right; }
+
+  /* ===== FOOTER / CTA ===== */
+  #outro {
+    text-align: center;
+    padding: 120px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .outro-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, rgba(255,98,0,0.12) 0%, transparent 70%);
+    z-index: 0;
+  }
+
+  .outro-content { position: relative; z-index: 1; }
+
+  .outro-fox {
+    font-size: 80px;
+    animation: foxDance 3s ease-in-out infinite;
+    display: block;
+    margin-bottom: 24px;
+  }
+  @keyframes foxDance {
+    0%, 100% { transform: rotate(-5deg) scale(1); }
+    25% { transform: rotate(5deg) scale(1.05); }
+    50% { transform: rotate(-5deg) scale(1.1); }
+    75% { transform: rotate(5deg) scale(1.05); }
+  }
+
+  .outro-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(28px, 5vw, 56px);
+    font-weight: 900;
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+  .outro-sub {
+    color: var(--text-secondary);
+    font-size: 18px;
+    max-width: 500px;
+    margin: 0 auto 48px;
+    line-height: 1.7;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 48px;
+  }
+  .tag {
+    padding: 8px 20px;
+    border: 1px solid rgba(255,98,0,0.3);
+    border-radius: 100px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    transition: all 0.2s;
+  }
+  .tag:hover {
+    border-color: var(--fox-orange);
+    color: var(--fox-orange);
+    background: rgba(255,98,0,0.08);
+  }
+
+  /* ===== SCROLL REVEAL ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* Nav */
+  nav {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(8,8,16,0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,98,0,0.2);
+    border-radius: 100px;
+    padding: 10px 24px;
+    z-index: 1000;
+    display: flex;
+    gap: 32px;
+    align-items: center;
+  }
+  nav a {
+    font-size: 13px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--fox-orange); }
+  .nav-logo {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--fox-orange);
+  }
+
+  /* Progress bar */
+  #progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--fox-orange), var(--fox-gold));
+    z-index: 9999;
+    width: 0%;
+    transition: width 0.1s;
+  }
+
+  /* ===== XHS CARDS ===== */
+  .xhs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .xhs-card {
+    background: var(--dark-card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.23,1,0.32,1);
+    position: relative;
+  }
+  .xhs-card:hover {
+    border-color: var(--card-color, rgba(255,98,0,0.4));
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  }
+
+  .xhs-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 16px 0;
+  }
+  .xhs-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .xhs-name { font-size: 13px; font-weight: 700; color: var(--text-primary); }
+  .xhs-handle { font-size: 11px; color: var(--text-secondary); }
+  .xhs-tag-pill {
+    margin-left: auto;
+    font-size: 10px;
+    padding: 3px 10px;
+    background: rgba(255,98,0,0.15);
+    color: var(--fox-amber);
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .xhs-img {
+    margin: 14px 16px 0;
+    border-radius: 14px;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .xhs-img-1 { background: linear-gradient(135deg, rgba(255,98,0,0.2), rgba(255,179,71,0.15)); }
+  .xhs-img-2 { background: linear-gradient(135deg, rgba(74,144,217,0.2), rgba(34,208,196,0.12)); }
+  .xhs-img-3 { background: linear-gradient(135deg, rgba(245,200,66,0.2), rgba(255,98,0,0.12)); }
+  .xhs-img-4 { background: linear-gradient(135deg, rgba(34,208,196,0.2), rgba(74,144,217,0.12)); }
+  .xhs-img-5 { background: linear-gradient(135deg, rgba(255,179,71,0.25), rgba(245,200,66,0.1)); }
+  .xhs-img-6 { background: linear-gradient(135deg, rgba(255,98,0,0.15), rgba(34,208,196,0.15)); }
+
+  .xhs-img-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .xhs-img-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-align: center;
+    padding: 0 12px;
+  }
+
+  .xhs-body {
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.75;
+  }
+  .xhs-em {
+    color: var(--fox-amber);
+    font-weight: 700;
+  }
+  .xhs-tags {
+    padding: 0 16px 16px;
+    font-size: 11px;
+    color: rgba(255,98,0,0.6);
+  }
+
+  /* Welfare bar */
+  .welfare-bar {
+    background: var(--dark-card);
+    border: 1px solid rgba(255,179,71,0.2);
+    border-radius: 24px;
+    padding: 32px 40px;
+  }
+  .welfare-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--fox-amber);
+  }
+  .welfare-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .wpill {
+    background: rgba(255,179,71,0.08);
+    border: 1px solid rgba(255,179,71,0.2);
+    border-radius: 100px;
+    padding: 8px 18px;
+    font-size: 13px;
+    color: var(--text-primary);
+    transition: all 0.2s;
+  }
+  .wpill:hover {
+    background: rgba(255,98,0,0.15);
+    border-color: var(--fox-orange);
+    color: var(--fox-amber);
+    transform: translateY(-2px);
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    nav { display: none; }
+    .intro-grid, .products-grid, .why-cards, .xhs-grid { grid-template-columns: 1fr; }
+    .founder-grid { grid-template-columns: 1fr; text-align: center; }
+    .founder-avatar { margin: 0 auto; }
+    .stat-grid { grid-template-columns: 1fr; }
+    blockquote { text-align: left; }
+    .donut-container { flex-direction: column; }
+    section { padding: 60px 24px; }
+    #founder { margin: 0 16px; }
+    .welfare-bar { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<nav>
+  <span class="nav-logo">🦊 狐厂日记</span>
+  <a href="#intro">认识搜狐</a>
+  <a href="#timeline">成长史</a>
+  <a href="#products">产品</a>
+  <a href="#business">业务</a>
+  <a href="#why">为什么</a>
+  <a href="#life">狐厂生活</a>
+</nav>
+
+<!-- ===== HERO ===== -->
+<div id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">✦ 狐厂新人的第一堂课 ✦</div>
+    <div class="hero-fox">🦊</div>
+    <h1 class="hero-title">
+      把<span class="orange">搜狐</span>讲给<br>
+      <span class="gold">朋友</span>听
+    </h1>
+    <p class="hero-sub">
+      一家来自1996年的互联网老兵，<br>
+      如何在AI时代玩出新花样？<br>
+      让我用朋友能懂的方式告诉你。
+    </p>
+    <a href="#intro" class="hero-cta">开始了解 →</a>
+  </div>
+  <div class="scroll-indicator">
+    <span>SCROLL</span>
+    <div class="scroll-line"></div>
+  </div>
+</div>
+
+<!-- ===== SECTION 1: INTRO ===== -->
+<section id="intro">
+  <div class="section-label reveal">关于搜狐</div>
+  <h2 class="section-title reveal">诶，你知道搜狐吗？<br>不只是门户网站哦</h2>
+
+  <div class="intro-grid">
+    <div class="intro-text reveal">
+      <p>
+        朋友，你以为搜狐只是个<strong>"老网站"</strong>？
+        那你可低估它了！搜狐是<span class="hl">中国互联网的开创者之一</span>，
+        1996年诞生，比微博早12年，比微信早15年。
+      </p>
+      <p>
+        今天的搜狐，是一个横跨<strong>媒体、视频、游戏、社交</strong>的综合互联网平台，
+        在纳斯达克上市（<span class="hl">NASDAQ: SOHU</span>），
+        服务全国超<span class="hl">7亿</span>互联网用户。
+      </p>
+      <p>
+        而且它还在 <span class="hl">持续进化</span>——
+        搜狐视频的短剧、张朝阳的直播物理课、
+        狐友的社交玩法，都在探索互联网的新边界。
+      </p>
+    </div>
+
+    <div class="stat-grid reveal" style="transition-delay: 0.2s">
+      <div class="stat-box">
+        <div class="big-stat">1996</div>
+        <div class="stat-desc">创立年份，张朝阳带着MIT博士学位回国创业</div>
+      </div>
+      <div class="stat-box">
+        <div class="big-stat">7亿+</div>
+        <div class="stat-desc">服务的中国互联网用户</div>
+      </div>
+      <div class="stat-box">
+        <div class="big-stat">28年</div>
+        <div class="stat-desc">穿越互联网历次浪潮仍屹立不倒</div>
+      </div>
+      <div class="stat-box">
+        <div class="big-stat">$1.80亿</div>
+        <div class="stat-desc">2025年Q3季度总收入，同比增长19%！</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 2: TIMELINE ===== -->
+<section id="timeline">
+  <div class="section-label reveal">成长历程</div>
+  <h2 class="section-title reveal">中国互联网史<br>就是搜狐的成长史</h2>
+
+  <div class="timeline-wrapper">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">1996年</div>
+      <div class="timeline-event">🌱 诞生 — 从"搜乎"到"搜狐"</div>
+      <div class="timeline-desc">张朝阳拿着MIT的博士学位回国，用风险投资创办了爱特信，灵感来自中国传统文化里的狐狸：机敏、灵活、聪慧。这也是中国第一代搜索引擎！</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">1999年</div>
+      <div class="timeline-event">📰 新闻门户时代开启</div>
+      <div class="timeline-desc">推出新闻及内容频道，正式成为中国主流门户。张朝阳登上《时代周刊》"全球50位数字英雄"榜单。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">2000年</div>
+      <div class="timeline-event">🚀 纳斯达克上市（NASDAQ: SOHU）</div>
+      <div class="timeline-desc">在互联网泡沫年间成功上市，成为中国最早在美国上市的互联网公司之一。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">2002年</div>
+      <div class="timeline-event">💰 首次实现全面盈利</div>
+      <div class="timeline-desc">国内互联网行业第一家实现全面盈利的公司，证明了商业模式的可持续性。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">2008年</div>
+      <div class="timeline-event">🏅 北京奥运会唯一互联网赞助商</div>
+      <div class="timeline-desc">搜狐成为奥运史上第一个互联网内容赞助商，刷新了营销边界，也创造了中国体育营销的新范式。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">2021年</div>
+      <div class="timeline-event">📺 张朝阳开讲《物理课》</div>
+      <div class="timeline-desc">CEO亲自上阵，开创"知识直播"新形式。高中物理知识配上明星效应，让理科知识破圈，吸引了全网数千万人围观。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">2025年</div>
+      <div class="timeline-event">📈 Q3同比扭亏为盈，增长19%！</div>
+      <div class="timeline-desc">游戏业务强势复苏，媒体平台持续优化，资本市场以约9700万美元回购彰显信心，老狐狸重出江湖！</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 3: PRODUCTS ===== -->
+<section id="products">
+  <div class="section-label reveal">产品矩阵</div>
+  <h2 class="section-title reveal">你每天都在用，<br>却不知道它是搜狐的</h2>
+
+  <div class="products-grid">
+    <div class="product-card reveal" style="--card-color: rgba(255,98,0,0.3)">
+      <div class="product-icon">📰</div>
+      <div class="product-name">搜狐新闻</div>
+      <div class="product-tag">媒体资讯</div>
+      <div class="product-desc">中国最早的新闻门户之一，覆盖从时政到娱乐的全品类资讯，现在也有搜狐新闻客户端 APP，每天为亿级用户提供新闻服务。</div>
+    </div>
+    <div class="product-card reveal" style="--card-color: rgba(74,144,217,0.3); transition-delay:0.1s">
+      <div class="product-icon">🎬</div>
+      <div class="product-name">搜狐视频</div>
+      <div class="product-tag">视频娱乐</div>
+      <div class="product-desc">长剧、短剧、美剧一网打尽。自制剧如《夜城赋》《奔向所有时空的你》等屡屡引发爆款讨论，是视频创作者和追剧党的家园。</div>
+    </div>
+    <div class="product-card reveal" style="--card-color: rgba(255,179,71,0.3); transition-delay:0.2s">
+      <div class="product-icon">🎮</div>
+      <div class="product-name">畅游游戏</div>
+      <div class="product-tag">在线游戏</div>
+      <div class="product-desc">搜狐旗下游戏板块，《天龙八部》系列是国内经典端游IP之一，17173是国内知名游戏媒体平台，是许多80/90后的青春回忆！</div>
+    </div>
+    <div class="product-card reveal" style="--card-color: rgba(34,208,196,0.3); transition-delay:0.3s">
+      <div class="product-icon">🦊</div>
+      <div class="product-name">狐友 APP</div>
+      <div class="product-tag">社交平台</div>
+      <div class="product-desc">搜狐的社交新探索，主打"内容+社交"的创新玩法，用真实兴趣连接有趣的人，是搜狐在内容生态里增强社交黏性的重要一步。</div>
+    </div>
+    <div class="product-card reveal" style="--card-color: rgba(255,98,0,0.3); transition-delay:0.4s">
+      <div class="product-icon">🏡</div>
+      <div class="product-name">搜狐焦点</div>
+      <div class="product-tag">房产家居</div>
+      <div class="product-desc">中国最大的房地产家居门户，影响数亿人的买房、装修决策，是搜狐垂直内容生态的重要锚点，深耕线上房产服务20余年。</div>
+    </div>
+    <div class="product-card reveal" style="--card-color: rgba(245,200,66,0.3); transition-delay:0.5s">
+      <div class="product-icon">🔬</div>
+      <div class="product-name">张朝阳的物理课</div>
+      <div class="product-tag">知识直播·明星IP</div>
+      <div class="product-desc">CEO亲自下场讲物理！这是搜狐最具话题性的内容IP——《科学演讲局》《万物皆有理》等系列，把"知识+流量"玩出了新境界。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 4: FOUNDER ===== -->
+<section id="founder" style="max-width:1200px; margin: 0 auto;">
+  <div style="padding: 60px;">
+    <div class="founder-grid reveal">
+      <div class="founder-avatar">🎓</div>
+      <div>
+        <div class="founder-title">✦ 掌舵人</div>
+        <div class="founder-name">张朝阳</div>
+        <blockquote>
+          "我从麻省理工学院拿到博士学位回来，不是为了打工的，是为了改变中国互联网格局的。"
+        </blockquote>
+        <div class="founder-facts">
+          <div class="founder-fact"><span>🎓</span> MIT物理学博士</div>
+          <div class="founder-fact"><span>📺</span> 知识直播先行者</div>
+          <div class="founder-fact"><span>💡</span> 25年亲自掌舵</div>
+          <div class="founder-fact"><span>🏅</span> 北京奥运互联网赞助人</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 5: BUSINESS CHART ===== -->
+<section id="business">
+  <div class="section-label reveal">业务表现</div>
+  <h2 class="section-title reveal">数字说话：<br>搜狐在好转</h2>
+
+  <div class="revenue-visual reveal">
+    <div class="chart-title">📊 2025年第三季度业务亮点</div>
+
+    <!-- Simple visual breakdown -->
+    <div class="donut-container">
+      <svg class="donut-svg" width="200" height="200" viewBox="0 0 200 200">
+        <!-- Game: 90% = 324 degrees -->
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#1a1a30" stroke-width="28"/>
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#4A90D9" stroke-width="28"
+          stroke-dasharray="395 44"
+          stroke-dashoffset="0"
+          transform="rotate(-90 100 100)"
+          style="transition: stroke-dasharray 2s ease">
+        </circle>
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#FFB347" stroke-width="28"
+          stroke-dasharray="44 395"
+          stroke-dashoffset="-395"
+          transform="rotate(-90 100 100)">
+        </circle>
+        <text x="100" y="94" text-anchor="middle" font-family="Noto Serif SC" font-size="22" font-weight="900" fill="#F0EDE6">$1.80亿</text>
+        <text x="100" y="115" text-anchor="middle" font-size="11" fill="#A89F8C">Q3总收入</text>
+      </svg>
+
+      <div class="donut-labels">
+        <div class="donut-item">
+          <div class="donut-color" style="background:#4A90D9"></div>
+          <div>
+            <div class="donut-pct">90%</div>
+            <div class="donut-name">🎮 在线游戏收入 — $1.62亿</div>
+          </div>
+        </div>
+        <div class="donut-item">
+          <div class="donut-color" style="background:#FFB347"></div>
+          <div>
+            <div class="donut-pct">10%</div>
+            <div class="donut-name">📣 营销服务收入 — $1400万</div>
+          </div>
+        </div>
+        <div style="margin-top: 12px; padding: 16px 20px; background: rgba(72,220,130,0.08); border: 1px solid rgba(72,220,130,0.2); border-radius: 12px;">
+          <div style="font-size:13px; color: #48DC82; font-weight:700;">🎉 同比扭亏为盈！净利润 $900万</div>
+          <div style="font-size:12px; color: var(--text-secondary); margin-top:4px;">营收同比增长 19%，游戏业务超出预期</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 亮点卡片 -->
+  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;" class="reveal">
+    <div class="stat-box" style="text-align:center;">
+      <div style="font-size:32px; margin-bottom:8px;">📈</div>
+      <div class="big-stat" style="font-size:36px; color: #4A90D9;">+19%</div>
+      <div class="stat-desc">Q3营收同比增长率</div>
+    </div>
+    <div class="stat-box" style="text-align:center;">
+      <div style="font-size:32px; margin-bottom:8px;">💚</div>
+      <div class="big-stat" style="font-size:36px; color: #48DC82;">扭亏</div>
+      <div class="stat-desc">成功实现盈利转正</div>
+    </div>
+    <div class="stat-box" style="text-align:center;">
+      <div style="font-size:32px; margin-bottom:8px;">💰</div>
+      <div class="big-stat" style="font-size:36px;">$9700万</div>
+      <div class="stat-desc">股票回购 — 管理层用钱表态</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 6: WHY SOHU ===== -->
+<section id="why" style="max-width:1200px; margin: 0 auto;">
+  <div class="section-label reveal" style="justify-content:center">为什么选搜狐</div>
+  <h2 class="section-title reveal" style="text-align:center">
+    你说，为什么我<br>这么喜欢这里？
+  </h2>
+
+  <div class="why-cards">
+    <div class="why-card reveal">
+      <div class="why-num">01</div>
+      <div class="why-head">老字号 × 新活力</div>
+      <div class="why-body">28年的品牌积累，不是包袱，是护城河。老公司意味着稳定、资源丰厚，同时正在用年轻化策略焕新自我，进得来、站得稳。</div>
+    </div>
+    <div class="why-card reveal" style="transition-delay:0.15s">
+      <div class="why-num">02</div>
+      <div class="why-head">内容 × AI 双赛道</div>
+      <div class="why-body">知识直播开辟了"科学+营销"新模式，搜狐正在用AI驱动内容分发和广告效果，AI营销运营就是最前沿的战场！</div>
+    </div>
+    <div class="why-card reveal" style="transition-delay:0.3s">
+      <div class="why-num">03</div>
+      <div class="why-head">小团队 × 大影响</div>
+      <div class="why-body">搜狐已是精炼团队运营大平台，加入的你不会淹没在人海里。每个人都可以直接看到自己的工作影响数千万用户，成就感爆棚！</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 7: FRIEND TALK ===== -->
+<section id="friend-talk">
+  <div class="section-label reveal" style="justify-content:center">朋友对话模拟</div>
+  <h2 class="section-title reveal" style="text-align:center; font-size:clamp(22px,3vw,40px)">
+    "就说嘛，这家公司到底怎么样？"
+  </h2>
+
+  <div style="margin-top:48px;">
+    <div class="chat-name">朋友 🙋</div>
+    <div class="chat-bubble">
+      哦？搜狐？那不是很老的网站吗，还行得通？
+    </div>
+
+    <div class="chat-name me-name">我 🦊</div>
+    <div class="chat-bubble me">
+      哈哈，就知道你这么想！搜狐是1996年的老公司没错，但它2025年Q3刚实现扭亏为盈，营收同比增长19%。老公司不代表没前途，经历过泡沫、经历过转型、还在这里的，才是真的稳！
+    </div>
+
+    <div class="chat-name">朋友 🙋</div>
+    <div class="chat-bubble">
+      那他们靠什么赚钱的？
+    </div>
+
+    <div class="chat-name me-name">我 🦊</div>
+    <div class="chat-bubble me">
+      主要是游戏——旗下畅游的《天龙八部》你不是玩过吗？然后是媒体广告、视频会员。最酷的是张朝阳还亲自开物理直播课！CEO讲高中物理，全网几千万人看，这"知识+流量"的玩法把广告商都整乐了。
+    </div>
+
+    <div class="chat-name">朋友 🙋</div>
+    <div class="chat-bubble">
+      哇！那去那里工作……羡慕嘛？
+    </div>
+
+    <div class="chat-name me-name">我 🦊</div>
+    <div class="chat-bubble me">
+      当然羡慕啊！AI营销运营这个岗位，可以玩AI工具、做爆款内容、还能接触中国最早的互联网平台积累的7亿用户数据。这不比进一个没存在感的小厂，或者在大厂里变成一颗螺丝钉，刺激多了？
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION: LIFE AT SOHU ===== -->
+<section id="life" style="max-width:1200px; margin: 0 auto; padding: 80px 40px;">
+  <div class="section-label reveal" style="justify-content:center">狐厂生活日记</div>
+  <h2 class="section-title reveal" style="text-align:center">
+    在搜狐上班是<br>
+    <span style="color:var(--fox-orange)">什么感觉？</span>
+  </h2>
+  <p style="text-align:center; color:var(--text-secondary); font-size:16px; max-width:560px; margin:0 auto 60px; line-height:1.8;" class="reveal">
+    不只是工作，是一种生活方式。<br>来看看狐厂员工们的真实日常 🦊
+  </p>
+
+  <!-- XHS-style post grid -->
+  <div class="xhs-grid">
+
+    <!-- Post 1 -->
+    <div class="xhs-card reveal" style="--card-color:rgba(255,98,0,0.3)">
+      <div class="xhs-header">
+        <div class="xhs-avatar" style="background:linear-gradient(135deg,#FF6200,#FFB347)">🦊</div>
+        <div>
+          <div class="xhs-name">狐厂新鲜人</div>
+          <div class="xhs-handle">@sohu_newbie</div>
+        </div>
+        <div class="xhs-tag-pill">职场vlog</div>
+      </div>
+      <div class="xhs-img xhs-img-1">
+        <div class="xhs-img-inner">
+          <span style="font-size:56px;">💼</span>
+          <span class="xhs-img-label">Day 1 入职打卡！</span>
+        </div>
+      </div>
+      <div class="xhs-body">
+        入职第一天就被福利惊到了！<br>
+        <span class="xhs-em">爱孝薪</span>——每月2000元直接打给爸妈，这操作太暖了🥹<br>
+        <span class="xhs-em">爱守薪</span>——子女教育津贴每孩每年1万元，替未来的自己打call！
+      </div>
+      <div class="xhs-tags">#狐厂福利 #互联网打工人 #入职第一天</div>
+    </div>
+
+    <!-- Post 2 -->
+    <div class="xhs-card reveal" style="--card-color:rgba(74,144,217,0.3); transition-delay:0.12s">
+      <div class="xhs-header">
+        <div class="xhs-avatar" style="background:linear-gradient(135deg,#4A90D9,#22D0C4)">📺</div>
+        <div>
+          <div class="xhs-name">搜狐视频打工仔</div>
+          <div class="xhs-handle">@sohu_video_life</div>
+        </div>
+        <div class="xhs-tag-pill">办公室日常</div>
+      </div>
+      <div class="xhs-img xhs-img-2">
+        <div class="xhs-img-inner">
+          <span style="font-size:56px;">🎬</span>
+          <span class="xhs-img-label">追剧的人，在这里造剧</span>
+        </div>
+      </div>
+      <div class="xhs-body">
+        搜狐视频的同事们真的太懂内容了！<br>
+        上午讨论《夜城赋》的剧本，下午分析数据，工作和爱好完全重叠了😭<br>
+        而且这里拥有<span class="xhs-em">18天带薪年假</span>，就决定是你了！
+      </div>
+      <div class="xhs-tags">#搜狐视频 #内容创作 #年假自由</div>
+    </div>
+
+    <!-- Post 3 -->
+    <div class="xhs-card reveal" style="--card-color:rgba(255,179,71,0.3); transition-delay:0.24s">
+      <div class="xhs-header">
+        <div class="xhs-avatar" style="background:linear-gradient(135deg,#F5C842,#FF6200)">🎮</div>
+        <div>
+          <div class="xhs-name">畅游游戏人</div>
+          <div class="xhs-handle">@changyou_gamer</div>
+        </div>
+        <div class="xhs-tag-pill">团建记录</div>
+      </div>
+      <div class="xhs-img xhs-img-3">
+        <div class="xhs-img-inner">
+          <span style="font-size:56px;">🏕️</span>
+          <span class="xhs-img-label">Q3团建，工作日出去玩！</span>
+        </div>
+      </div>
+      <div class="xhs-body">
+        部门每季度团建一次，这次去了庐山！☀️<br>
+        工作日去旅游的感觉真的绝了！<br>
+        公司社团有羽毛球⚡篮球🏀足球⚽电影🎬<br>
+        <span class="xhs-em">每月团队经费</span>攒着一起花，太治愈了。
+      </div>
+      <div class="xhs-tags">#团建 #狐厂生活 #社团活动</div>
+    </div>
+
+    <!-- Post 4 -->
+    <div class="xhs-card reveal" style="--card-color:rgba(34,208,196,0.3); transition-delay:0.36s">
+      <div class="xhs-header">
+        <div class="xhs-avatar" style="background:linear-gradient(135deg,#22D0C4,#4A90D9)">🔬</div>
+        <div>
+          <div class="xhs-name">物理课追更人</div>
+          <div class="xhs-handle">@zhang_physics_fan</div>
+        </div>
+        <div class="xhs-tag-pill">CEO观察日记</div>
+      </div>
+      <div class="xhs-img xhs-img-4">
+        <div class="xhs-img-inner">
+          <span style="font-size:56px;">⚛️</span>
+          <span class="xhs-img-label">在公司蹭张朝阳的物理课</span>
+        </div>
+      </div>
+      <div class="xhs-body">
+        今天内部活动又见到张朝阳老师了！<br>
+        一个MIT物理博士CEO，亲自给全国人民讲高中物理😂<br>
+        在搜狐工作，连<span class="xhs-em">老板都是你的知识UP主</span>，这公司真的太神奇了。
+      </div>
+      <div class="xhs-tags">#张朝阳物理课 #CEO打工 #知识直播</div>
+    </div>
+
+    <!-- Post 5 -->
+    <div class="xhs-card reveal" style="--card-color:rgba(245,200,66,0.3); transition-delay:0.48s">
+      <div class="xhs-header">
+        <div class="xhs-avatar" style="background:linear-gradient(135deg,#FFB347,#F5C842)">🍵</div>
+        <div>
+          <div class="xhs-name">搜狐下午茶研究员</div>
+          <div class="xhs-handle">@sohu_teatime</div>
+        </div>
+        <div class="xhs-tag-pill">福利开箱</div>
+      </div>
+      <div class="xhs-img xhs-img-5">
+        <div class="xhs-img-inner">
+          <span style="font-size:56px;">🍩</span>
+          <span class="xhs-img-label">节日礼盒又来了！</span>
+        </div>
+      </div>
+      <div class="xhs-body">
+        端午粽子🎋、中秋月饼🌕、程序员节专属T恤👕……<br>
+        每个节日搜狐都有惊喜！<br>
+        下午零食下午茶 + <span class="xhs-em">年度体检</span> + 七险一金，<br>
+        这才叫被公司好好对待的感觉！
+      </div>
+      <div class="xhs-tags">#打工福利 #节日礼物 #狐厂待遇</div>
+    </div>
+
+    <!-- Post 6 -->
+    <div class="xhs-card reveal" style="--card-color:rgba(255,98,0,0.3); transition-delay:0.6s">
+      <div class="xhs-header">
+        <div class="xhs-avatar" style="background:linear-gradient(135deg,#FF6200,#22D0C4)">🚀</div>
+        <div>
+          <div class="xhs-name">AI营销运营新星</div>
+          <div class="xhs-handle">@sohu_marketing_ai</div>
+        </div>
+        <div class="xhs-tag-pill">成长记录</div>
+      </div>
+      <div class="xhs-img xhs-img-6">
+        <div class="xhs-img-inner">
+          <span style="font-size:56px;">🤖</span>
+          <span class="xhs-img-label">AI工具全开，每天都在进化</span>
+        </div>
+      </div>
+      <div class="xhs-body">
+        在搜狐做AI营销运营真的太爽了！<br>
+        每天用AI工具做内容、跑数据、分析7亿用户的行为……<br>
+        一个人就能<span class="xhs-em">影响千万级流量</span>！<br>
+        这不比在大厂当螺丝钉有意思多了？🔥
+      </div>
+      <div class="xhs-tags">#AI营销 #搜狐运营 #成长型公司</div>
+    </div>
+
+  </div>
+
+  <!-- Summary welfare bar -->
+  <div class="welfare-bar reveal" style="margin-top:56px;">
+    <div class="welfare-title">🦊 狐厂福利清单</div>
+    <div class="welfare-pills">
+      <div class="wpill">💛 爱孝薪 ¥2000/月</div>
+      <div class="wpill">📚 子女教育津贴 ¥10000/年</div>
+      <div class="wpill">🏖️ 18天带薪年假</div>
+      <div class="wpill">🏥 年度体检</div>
+      <div class="wpill">🎁 传统节日礼品</div>
+      <div class="wpill">🍩 零食下午茶</div>
+      <div class="wpill">⚽ 丰富社团活动</div>
+      <div class="wpill">🏕️ 季度团建</div>
+      <div class="wpill">🔒 七险一金</div>
+      <div class="wpill">💰 绩效奖金</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== OUTRO ===== -->
+<div id="outro">
+  <div class="outro-bg"></div>
+  <div class="outro-content reveal">
+    <span class="outro-fox">🦊</span>
+    <h2 class="outro-title">
+      狐厂等你一起<br>
+      <span style="color: var(--fox-orange)">重新定义</span>中文互联网
+    </h2>
+    <p class="outro-sub">
+      这是一家见证了中国互联网诞生与腾飞的公司，<br>
+      也是一家正在用AI写下下一章的公司。
+    </p>
+
+    <div style="display:inline-block; background: linear-gradient(135deg, var(--fox-orange), var(--fox-amber)); padding: 3px; border-radius: 20px;">
+      <div style="background: var(--dark-bg); border-radius: 17px; padding: 20px 40px;">
+        <div style="font-family:'Noto Serif SC',serif; font-size:18px; font-weight:700;">
+          NASDAQ: SOHU &nbsp;|&nbsp; 1996—2026 &nbsp;|&nbsp; 7亿+用户
+        </div>
+      </div>
+    </div>
+
+    <div class="tags">
+      <div class="tag">#搜狐视频</div>
+      <div class="tag">#张朝阳的物理课</div>
+      <div class="tag">#狐友APP</div>
+      <div class="tag">#畅游游戏</div>
+      <div class="tag">#AI营销</div>
+      <div class="tag">#内容+社交</div>
+      <div class="tag">#知识直播</div>
+      <div class="tag">#老兵新传</div>
+    </div>
+
+
+  </div>
+</div>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const trail = document.getElementById('cursorTrail');
+let mouseX = 0, mouseY = 0;
+let trailX = 0, trailY = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  cursor.style.left = mouseX - 9 + 'px';
+  cursor.style.top = mouseY - 9 + 'px';
+});
+
+function animateTrail() {
+  trailX += (mouseX - trailX) * 0.12;
+  trailY += (mouseY - trailY) * 0.12;
+  trail.style.left = trailX - 18 + 'px';
+  trail.style.top = trailY - 18 + 'px';
+  requestAnimationFrame(animateTrail);
+}
+animateTrail();
+
+document.querySelectorAll('a, button, .product-card, .why-card').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.style.transform = 'scale(2)');
+  el.addEventListener('mouseleave', () => cursor.style.transform = 'scale(1)');
+});
+
+// Progress bar
+window.addEventListener('scroll', () => {
+  const scrollTop = document.documentElement.scrollTop;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = (scrollTop / docHeight) * 100;
+  document.getElementById('progress').style.width = pct + '%';
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal, .timeline-item, .chat-bubble').forEach(el => {
+  observer.observe(el);
+});
+
+// Staggered timeline
+const timelineItems = document.querySelectorAll('.timeline-item');
+const tlObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 120);
+    }
+  });
+}, { threshold: 0.1 });
+timelineItems.forEach(item => tlObserver.observe(item));
+
+// Chat bubbles stagger
+const chatBubbles = document.querySelectorAll('.chat-bubble');
+const chatObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 200);
+    }
+  });
+}, { threshold: 0.2 });
+chatBubbles.forEach(b => chatObserver.observe(b));
+
+// Smooth nav links
+document.querySelectorAll('nav a').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// Add particle effect on hero click
+document.getElementById('hero').addEventListener('click', (e) => {
+  for (let i = 0; i < 12; i++) {
+    const p = document.createElement('div');
+    p.style.cssText = `
+      position:fixed; left:${e.clientX}px; top:${e.clientY}px;
+      width:8px; height:8px; border-radius:50%;
+      background:hsl(${20 + Math.random()*40},100%,${50+Math.random()*30}%);
+      pointer-events:none; z-index:9999;
+      animation: particle${i} 0.8s ease forwards;
+    `;
+    const angle = (i / 12) * Math.PI * 2;
+    const dist = 60 + Math.random() * 80;
+    const kf = `@keyframes particle${i} {
+      0% { transform: translate(0,0) scale(1); opacity:1; }
+      100% { transform: translate(${Math.cos(angle)*dist}px, ${Math.sin(angle)*dist}px) scale(0); opacity:0; }
+    }`;
+    const style = document.createElement('style');
+    style.textContent = kf;
+    document.head.appendChild(style);
+    document.body.appendChild(p);
+    setTimeout(() => { p.remove(); style.remove(); }, 900);
+  }
+});
+</script>
+</body>
+</html>
